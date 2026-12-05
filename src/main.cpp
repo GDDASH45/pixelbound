@@ -1,3 +1,4 @@
+#include "EntityManager.hpp"
 #include "World.hpp"
 
 #include <SFML/Graphics.hpp>
@@ -19,6 +20,7 @@ int main()
     window.setVerticalSyncEnabled(true);
 
     World world(80, 60);
+    EntityManager entities;
 
     sf::RectangleShape player(sf::Vector2f(24.0f, 28.0f));
     player.setFillColor(sf::Color(235, 220, 160));
@@ -26,6 +28,13 @@ int main()
     player.setOutlineThickness(2.0f);
     player.setOrigin(player.getSize() / 2.0f);
     player.setPosition(6.0f * World::TileSize, 6.0f * World::TileSize);
+
+    // Populate the starting world with sample entities.
+    entities.spawn(EntityType::Slime, {15.0f * World::TileSize, 9.0f * World::TileSize});
+    entities.spawn(EntityType::Slime, {34.0f * World::TileSize, 28.0f * World::TileSize});
+    entities.spawn(EntityType::NPC, {10.0f * World::TileSize, 17.0f * World::TileSize});
+    entities.spawn(EntityType::Item, {12.0f * World::TileSize, 11.0f * World::TileSize});
+    entities.spawn(EntityType::Item, {38.0f * World::TileSize, 34.0f * World::TileSize});
 
     sf::View camera(sf::FloatRect(
         0.0f,
@@ -98,7 +107,8 @@ int main()
         if (world.collides(player.getGlobalBounds()))
             player.move(0.0f, -movement.y);
 
-        // Follow the player while keeping the camera inside the world.
+        entities.update(deltaTime);
+
         const sf::Vector2f playerPosition = player.getPosition();
         const sf::Vector2f halfView = camera.getSize() / 2.0f;
 
@@ -119,6 +129,7 @@ int main()
         window.clear(sf::Color(20, 24, 30));
         window.setView(camera);
         world.draw(window);
+        entities.render(window);
         window.draw(player);
         window.display();
     }
