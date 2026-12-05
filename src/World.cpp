@@ -165,9 +165,8 @@ bool World::collides(const sf::FloatRect& bounds) const
             if (x < 0 || y < 0 || x >= width || y >= height)
                 return true;
 
-            const Tile tile = at(x, y);
-
-            if (tile == Tile::Water || tile == Tile::Stone)
+            // Water is walkable; only stone blocks movement.
+            if (at(x, y) == Tile::Stone)
                 return true;
         }
     }
