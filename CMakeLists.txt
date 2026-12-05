@@ -20,6 +20,8 @@ add_executable(Pixelbound
     src/main.cpp
     src/World.cpp
     src/SaveFile.cpp
+    src/Entity.cpp
+    src/EntityManager.cpp
 )
 
 target_include_directories(Pixelbound PRIVATE
