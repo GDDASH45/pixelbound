@@ -18,6 +18,7 @@ find_package(SFML 2.6 REQUIRED COMPONENTS
 
 add_executable(Pixelbound
     src/main.cpp
+    src/World.cpp
     src/SaveFile.cpp
 )
 
