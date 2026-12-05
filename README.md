@@ -1,6 +1,15 @@
 # Pixelbound
 
-A small C++17 2D game built with SFML 2.6.
+A C++17 2D game built with SFML 2.6.
+
+## Features
+
+- Tile-based world made from grass, dirt, water, and stone.
+- Deterministic world generation with a pond, trail, and scattered stone.
+- Solid water, stone, and world borders.
+- Axis-separated player collision, allowing wall sliding.
+- Camera that follows the player and stays within world boundaries.
+- WASD or arrow-key movement; Escape closes the game.
 
 ## Build
 
